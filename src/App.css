@@ -1,0 +1,254 @@
+:root {
+  --bg-color: #fdfbf7;
+  --card-bg: #ffffff;
+  --primary-blue: #7fb3d5;
+  --primary-accent: #5dade2;
+  --text-main: #4a4a4a;
+  --text-dim: #8e8e8e;
+  --border-color: #f0f0f0;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: 'Inter', 'Kanit', sans-serif;
+  overflow-x: hidden;
+}
+
+.app-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 15px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--text-dim);
+  font-size: 1rem;
+  margin-bottom: 25px;
+}
+
+/* Nav Tabs */
+.nav-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.nav-link {
+  background: white;
+  border: 1px solid var(--border-color);
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow);
+}
+
+.nav-link.active {
+  background: var(--primary-blue);
+  color: white;
+  border-color: var(--primary-blue);
+}
+
+/* Grid System - 2 columns even on mobile */
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* Square Card Styling */
+.staff-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 15px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.staff-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary-blue);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Prominent Card Styling (President/VP) */
+.staff-card.prominent {
+  background: #f8fbff;
+  border: 1.5px solid var(--primary-blue);
+}
+
+.tier-1 .staff-card {
+  border-width: 2px;
+}
+
+/* Avatar & Profile Image */
+.staff-avatar {
+  width: 65px;
+  height: 65px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--primary-blue);
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #f0f7fd;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary-blue);
+  border: 2px solid var(--primary-blue);
+}
+
+.staff-info {
+  width: 100%;
+}
+
+.staff-info h3 {
+  margin: 0 0 2px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.role {
+  margin: 0 0 10px 0;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+}
+
+.social-icon-img {
+  width: 18px;
+  height: 18px;
+  display: block;
+  transition: transform 0.2s;
+}
+
+.social-icon-img:hover {
+  transform: scale(1.1);
+}
+
+.social-icon-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.line-note {
+  font-size: 0.65rem;
+  color: #166534;
+  background: #f0fdf4;
+  padding: 2px 6px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* Tier Grouping */
+.tier-group {
+  margin-bottom: 35px;
+}
+
+.tier-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: var(--text-dim);
+  border-left: 3px solid var(--primary-blue);
+  padding-left: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 50px;
+  padding: 20px;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--border-color);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Responsive adjustment */
+@media (min-width: 600px) {
+  .staff-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+  .staff-avatar {
+    width: 80px;
+    height: 80px;
+  }
+  .staff-info h3 {
+    font-size: 1.1rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .staff-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+}
